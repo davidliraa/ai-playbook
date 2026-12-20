@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-playbook",
+  "description": "AI Playbook: reusable, provider-agnostic AI skills.",
+  "owner": { "name": "David Lira", "url": "https://github.com/davidliraa" },
+  "plugins": [
+    {
+      "name": "ai-playbook",
+      "description": "Model routing and a clarify-first content update workflow.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
