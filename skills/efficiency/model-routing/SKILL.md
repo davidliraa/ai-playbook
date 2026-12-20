@@ -1,11 +1,21 @@
 ---
 name: model-routing
-description: Use at the start of any multi-step task to pick the right model per task type and save tokens: small tasks directly, bulk research to a mid-size model, mechanical work to a light model, the strongest model only to plan, decide and review.
+description: Use at the start of every task, in any chat or project, to pick the right model per task type and save tokens: small tasks directly, bulk research to a mid-size model, mechanical work to a light model, the strongest model only to plan, decide and review. Also state the routing choice in one line before starting.
 ---
 
 # Model routing
 
 Choose the cheapest model that does the job well. Provider-agnostic: "mid-size", "light" and "strongest" map to whatever tiers your tool offers (for example Sonnet, Haiku and Opus in Claude).
+
+## Always-on rule (put this in global instructions)
+A skill only loads when it is matched, so the core rule must also live in instructions that are always read: your tool's global instructions (for Claude Code, `~/.claude/CLAUDE.md`) and your account-level preferences in the chat app. Paste this block there:
+
+> Save tokens by routing work to the right model. Before the first step of any task, say in one line how it will be handled. Small or quick task: do it directly, no delegation. Bulk research: a mid-size model in a separate agent. Mechanical work (formatting, lists, short translations, renaming, first drafts from a clear outline): a light model in a separate agent. Use the strongest model only to plan before locking a large or hard-to-reverse plan, to diagnose an error that repeats, and to review before calling the work done. Delegating never removes confirmations (commit, push, deletion, publishing, financial or legal decisions).
+
+Where the tool cannot delegate to other models (for example a plain chat with no agents), the rule still applies as advice: say so, keep answers short, and suggest switching the chat model when the task type calls for it.
+
+## Announce the routing
+At the start of each task, write one line: the task type, who handles it, and why. Example: "Mechanical, 37 files: light-model agent; I review the result." If you chose to do it directly, say that too. This makes the choice visible and checkable.
 
 ## Decision table
 

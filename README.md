@@ -20,9 +20,13 @@ skills/<category>/<skill>/SKILL.md
 /plugin install ai-playbook@ai-playbook
 ```
 
+## Always-on model routing
+
+When installed as a plugin, a `SessionStart` hook adds the short model-routing rule to every Claude Code session (also after context compaction), so it applies to every request without anyone asking for the skill. The hook only runs `cat` on `hooks/model-routing-rule.md`. In the chat apps (claude.ai), plugins and hooks do not apply: paste the block from `skills/efficiency/model-routing/SKILL.md` into your personal preferences.
+
 ## Installing a skill manually
 
-This repository contains only Markdown, with no scripts or executables on purpose. To use a skill, copy its folder (the one that holds `SKILL.md`) into the skills folder of your tool. For Claude Code this is `~/.claude/skills/` for all projects, or `.claude/skills/` inside one project. Read each `SKILL.md` before copying it.
+This repository contains only Markdown, with no scripts or executables on purpose. The one exception is a single-line hook (`hooks/hooks.json`) that only prints `hooks/model-routing-rule.md` at session start, so the model-routing rule is always on when installed as a plugin; it does nothing else, and copying a skill folder manually does not install it. To use a skill, copy its folder (the one that holds `SKILL.md`) into the skills folder of your tool. For Claude Code this is `~/.claude/skills/` for all projects, or `.claude/skills/` inside one project. Read each `SKILL.md` before copying it.
 
 ## Using a skill
 

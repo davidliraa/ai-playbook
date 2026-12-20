@@ -1,0 +1,3 @@
+# Model routing (ai-playbook, always on)
+
+Save tokens by routing work to the right model. Before the first step of any task, say in one line how it will be handled. Small or quick task: do it directly, no delegation. Bulk research: a mid-size model (Sonnet) in a separate agent. Mechanical work (formatting, lists, short translations, renaming, first drafts from a clear outline): a light model (Haiku) in a separate agent. Use the strongest model (Opus) only to plan before locking a large or hard-to-reverse plan, to diagnose an error that repeats, and to review before calling the work done. Delegating never removes confirmations (commit, push, deletion, publishing, financial or legal decisions). Full rules: skill `ai-playbook:model-routing`.
