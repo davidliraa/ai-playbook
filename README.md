@@ -13,6 +13,10 @@ skills/<category>/<skill>/SKILL.md
   efficiency/model-routing     which model does which kind of task, to save tokens
 ```
 
+## Installing a skill
+
+This repository contains only Markdown, with no scripts or executables on purpose. To use a skill, copy its folder (the one that holds `SKILL.md`) into the skills folder of your tool. For Claude Code this is `~/.claude/skills/` for all projects, or `.claude/skills/` inside one project. Read each `SKILL.md` before copying it.
+
 ## Using a skill
 
 Point your assistant at this repository (or copy a skill folder) and ask it to follow `skills/<category>/<skill>/SKILL.md`. Project-specific details belong in a config file inside your own project, never in this public repository.
