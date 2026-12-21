@@ -1,7 +1,7 @@
 {
   "name": "ai-playbook",
   "description": "Reusable, provider-agnostic AI skills: model routing and a clarify-first content update workflow.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": { "name": "David Lira", "url": "https://github.com/davidliraa" },
   "license": "MIT",
   "skills": [
