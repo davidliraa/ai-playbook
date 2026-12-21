@@ -10,7 +10,7 @@ Choose the cheapest model that does the job well. Provider-agnostic: "mid-size",
 ## Always-on rule (put this in global instructions)
 A skill only loads when it is matched, so the core rule must also live in instructions that are always read: your tool's global instructions (for Claude Code, `~/.claude/CLAUDE.md`) and your account-level preferences in the chat app. Paste this block there:
 
-> Save tokens by routing work to the right model. Before the first step of any task, say in one line how it will be handled. Small or quick task: do it directly, no delegation. Bulk research: a mid-size model in a separate agent. Mechanical work (formatting, lists, short translations, renaming, first drafts from a clear outline): a light model in a separate agent. Use the strongest model only to plan before locking a large or hard-to-reverse plan, to diagnose an error that repeats, and to review before calling the work done. Delegating never removes confirmations (commit, push, deletion, publishing, financial or legal decisions).
+> Save tokens by routing work to the right model. Before the first step of any task, say in one line how it will be handled. Small or quick task: do it directly, no delegation. Bulk research: a mid-size model in a separate agent. Mechanical work (formatting, lists, short translations, renaming, first drafts from a clear outline): a light model in a separate agent. Use the strongest model only to plan before locking a large or hard-to-reverse plan, to diagnose an error that repeats, and to review before calling the work done. Delegating never removes confirmations (commit, push, deletion, publishing, financial or legal decisions). When several delegated tasks run at once, do not let their returns interrupt what you are saying: keep them as a pending list, and after you finish the current answer say how many are pending and which, and offer to review them.
 
 Where the tool cannot delegate to other models (for example a plain chat with no agents), the rule still applies as advice: say so, keep answers short, and suggest switching the chat model when the task type calls for it.
 
@@ -37,8 +37,18 @@ Outside these moments, do not use the strongest model for routine steps.
 - Give the agent a complete, standalone brief: goal, constraints, files, output format and where to write it. It does not see the conversation.
 - Ask for a concise result and an explicit list of what could not be verified.
 - Do not send the same question to several agents. Split by distinct topic instead.
-- Independent tasks run in parallel; dependent ones run in order.
+- Independent tasks run in parallel; dependent ones run in order. Track each one so its return is handled as described in "Returns from parallel tasks".
 - The main chat model is chosen by the user in the app. Routing controls only what you delegate.
+
+## Returns from parallel tasks
+When several delegated tasks run at once, their results arrive at any moment and can cut across what you are saying. Treat each return as a pending item, not as an interruption.
+- **Keep a list.** Note every delegated task when you start it (a short name and what it does). A return that arrives goes onto the list as "pending".
+- **Do not break your own train of thought.** While you are explaining or reasoning, finish the answer first. Do not switch to a returned result in the middle of it, and do not narrate returns one by one as they come in.
+- **Announce after you finish.** When the current answer is complete, close with one line that counts and names the pending returns, for example: "3 returns pending: price recalculation, legal context, page breaks." Then offer the choice: review them all, one by one, or later. Wait for the answer before reading details.
+- **Urgent exception.** A return that blocks the current work, reports an error, or needs a permission or decision is flagged right away in one line ("the PDF task failed and needs your call"), without detail. Details wait for the end of the answer.
+- **Review one at a time.** When the user chooses, handle one return fully (check it against the request, say what changed, say what could not be verified), then take the next. Mark it handled so the count stays right.
+- **Never lose one.** Before saying the work is done, or at the end of a turn, say how many returns are still pending. A return is not the user's approval of anything it asks for.
+This rule controls what you say and in which order. It cannot control when the tool delivers a result.
 
 ## Rules that never change with the model
 - Delegating does not remove confirmations: commit, push, deletion, publishing and financial, legal or accounting decisions still need the user's explicit yes.
